@@ -1,0 +1,75 @@
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #111 0%, #000 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: 'Orbitron', sans-serif;
+  color: cyan;
+  overflow: hidden;
+}
+
+canvas {
+  border: 2px solid cyan;
+  background: #000;
+  box-shadow: 0 0 25px cyan;
+  touch-action: none;
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out; /* 🔥 fade transition */
+}
+
+canvas.visible {
+  opacity: 1;
+}
+
+.hidden {
+  display: none;
+}
+
+#startMenu {
+  text-align: center;
+  animation: fadeIn 1s ease-in-out;
+}
+
+#startMenu.fadeOut {
+  animation: fadeOut 0.8s ease-in-out forwards;
+}
+
+#startMenu.fadeIn {
+  animation: fadeIn 0.8s ease-in-out forwards;
+}
+
+#startMenu h1 {
+  font-size: 48px;
+  text-shadow: 0 0 20px cyan;
+}
+
+#startBtn {
+  margin-top: 20px;
+  padding: 10px 30px;
+  font-size: 24px;
+  color: cyan;
+  background: transparent;
+  border: 2px solid cyan;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 0 15px cyan;
+}
+
+#startBtn:hover {
+  background: cyan;
+  color: black;
+  box-shadow: 0 0 25px cyan;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(10px); }
+}
